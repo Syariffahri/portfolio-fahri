@@ -3,34 +3,46 @@ const navMenu = document.getElementById('navMenu');
 const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = window.matchMedia('(pointer: fine)').matches;
 
+/* ---------- Theme ---------- */
+const themeToggle = document.getElementById('themeToggle');
+if (themeToggle) {
+    const root = document.documentElement;
+    const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const currentTheme = () => root.dataset.theme || (systemDark.matches ? 'dark' : 'light');
+    const syncTheme = () => {
+        const theme = currentTheme();
+        themeToggle.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`);
+        if (root.dataset.theme) {
+            const color = theme === 'dark' ? '#0A0B0F' : '#F6F5F0';
+            document.querySelectorAll('meta[name="theme-color"]').forEach(meta => { meta.content = color; });
+        }
+    };
+    themeToggle.addEventListener('click', () => {
+        root.dataset.theme = currentTheme() === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem('theme', root.dataset.theme); } catch (e) { /* storage blocked */ }
+        syncTheme();
+    });
+    systemDark.addEventListener('change', syncTheme);
+    syncTheme();
+}
+
 /* ---------- Nav ---------- */
 if (navToggle && navMenu) {
-    navToggle.addEventListener('click', () => {
-        const isOpen = navMenu.classList.toggle('active');
-        navToggle.setAttribute('aria-expanded', String(isOpen));
-    });
-    navMenu.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', () => {
-            navMenu.classList.remove('active');
-            navToggle.setAttribute('aria-expanded', 'false');
-        });
+    const setMenu = open => {
+        navMenu.classList.toggle('active', open);
+        navToggle.setAttribute('aria-expanded', String(open));
+    };
+    navToggle.addEventListener('click', () => setMenu(!navMenu.classList.contains('active')));
+    navMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', e => {
+        if (e.key !== 'Escape' || !navMenu.classList.contains('active')) return;
+        setMenu(false);
+        navToggle.focus();
     });
 }
 
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', event => {
-        const href = anchor.getAttribute('href');
-        if (!href || href === '#') return;
-        const target = document.querySelector(href);
-        if (!target) return;
-        event.preventDefault();
-        const top = target.getBoundingClientRect().top + window.scrollY - 90;
-        window.scrollTo({ top, behavior: 'smooth' });
-    });
-});
-
 const nav = document.querySelector('.nav');
-const navLinks = [...document.querySelectorAll('.nav-menu a:not(.nav-cta)')];
+const navLinks = [...document.querySelectorAll('.nav-menu a[href^="#"]:not(.nav-cta)')];
 const sections = navLinks.map(l => document.querySelector(l.getAttribute('href'))).filter(Boolean);
 const onScroll = () => {
     if (nav) nav.classList.toggle('nav-scrolled', window.scrollY > 30);
@@ -107,17 +119,6 @@ if (finePointer && !prefersReduced) {
         if (glow) { glow.style.left = e.clientX + 'px'; glow.style.top = e.clientY + 'px'; }
     }, { passive: true });
 
-    document.querySelectorAll('[data-tilt]').forEach(card => {
-        card.addEventListener('pointermove', e => {
-            const r = card.getBoundingClientRect();
-            const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-            card.style.setProperty('--mx', `${x * 100}%`);
-            card.style.setProperty('--my', `${y * 100}%`);
-            card.style.transform = `perspective(1200px) rotateX(${(0.5 - y) * 3}deg) rotateY(${(x - 0.5) * 3}deg)`;
-        });
-        card.addEventListener('pointerleave', () => { card.style.transform = ''; });
-    });
-
     const phone = document.getElementById('heroPhone');
     const hero = document.getElementById('home');
     if (phone && hero) {
@@ -141,23 +142,6 @@ if (finePointer && !prefersReduced) {
         });
         row.addEventListener('pointerleave', () => preview.classList.remove('show'));
     });
-}
-
-/* ---------- dp cursor (logical pixels, like Flutter) ---------- */
-const dpCursor = document.getElementById('dpCursor');
-const dpLabel = document.getElementById('dpLabel');
-if (dpCursor && finePointer && !prefersReduced) {
-    const dpr = window.devicePixelRatio || 1;
-    window.addEventListener('pointermove', e => {
-        dpCursor.classList.add('on');
-        dpCursor.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
-        const tappable = e.target.closest('a, button, input, textarea');
-        dpCursor.classList.toggle('tap', !!tappable);
-        dpLabel.textContent = tappable
-            ? (tappable.matches('input, textarea') ? 'TextField()' : 'onTap()')
-            : `${Math.round(e.clientX)}, ${Math.round(e.clientY)} dp · ${dpr}x`;
-    }, { passive: true });
-    document.addEventListener('pointerleave', () => dpCursor.classList.remove('on'));
 }
 
 /* ---------- Hot reload easter egg ---------- */
@@ -187,17 +171,18 @@ const hotReload = () => {
     showToast(`⚡ Performing hot reload… <b>Reloaded 1 of 1 libraries in ${ms}ms.</b>`);
 };
 document.getElementById('hotReload')?.addEventListener('click', hotReload);
-window.addEventListener('keydown', e => {
-    if (e.key !== 'r' || e.metaKey || e.ctrlKey || e.altKey) return;
-    if (e.target.closest('input, textarea, [contenteditable]')) return;
-    hotReload();
-});
 
 /* ---------- Contact (EmailJS) ---------- */
 if (typeof emailjs !== 'undefined') emailjs.init('vQQiPTdxWlyBZkO7y');
 window.addEventListener('load', () => { if (typeof emailjs !== 'undefined') emailjs.init('vQQiPTdxWlyBZkO7y'); });
 
 const contactForm = document.getElementById('contactForm');
+const formStatus = document.getElementById('formStatus');
+const setStatus = (message, isError = false) => {
+    if (!formStatus) return;
+    formStatus.textContent = message;
+    formStatus.classList.toggle('is-error', isError);
+};
 let lastSubmitTime = 0;
 if (contactForm) {
     contactForm.addEventListener('submit', event => {
@@ -205,18 +190,19 @@ if (contactForm) {
         const honeypot = document.getElementById('website');
         if (honeypot && honeypot.value.trim() !== '') return;
         if (typeof emailjs === 'undefined') {
-            alert('The contact service is currently unavailable. Please email me directly.');
+            setStatus('The contact form is unavailable right now. Please email me directly.', true);
             return;
         }
         const now = Date.now();
         if (now - lastSubmitTime < 30000) {
-            alert(`Please wait ${Math.ceil((30000 - (now - lastSubmitTime)) / 1000)} seconds before sending another message.`);
+            setStatus(`Please wait ${Math.ceil((30000 - (now - lastSubmitTime)) / 1000)} seconds before sending another message.`, true);
             return;
         }
         const button = contactForm.querySelector('button');
         const originalText = button.innerHTML;
         button.disabled = true;
         button.textContent = 'Sending...';
+        setStatus('');
         emailjs.send('service_e9j242k', 'template_fj1fvgx', {
             from_name: document.getElementById('name').value,
             from_email: document.getElementById('email').value,
@@ -224,12 +210,14 @@ if (contactForm) {
             message: document.getElementById('message').value
         }).then(() => {
             lastSubmitTime = Date.now();
-            button.textContent = 'Message sent ✓';
+            button.innerHTML = originalText;
+            button.disabled = false;
             contactForm.reset();
-            setTimeout(() => { button.innerHTML = originalText; button.disabled = false; }, 3000);
+            setStatus('Message sent. Thank you, I will reply by email.');
         }).catch(() => {
-            button.textContent = 'Failed — email me directly';
-            setTimeout(() => { button.innerHTML = originalText; button.disabled = false; }, 3000);
+            button.innerHTML = originalText;
+            button.disabled = false;
+            setStatus('Your message was not sent. Please try again or email me directly.', true);
         });
     });
 }

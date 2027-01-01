@@ -12,33 +12,58 @@
     <link rel="canonical" href="https://fahridrus.com/">
     <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png">
-    <meta name="theme-color" content="#0A0B0F">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#F6F5F0" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0A0B0F" media="(prefers-color-scheme: dark)">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://fahridrus.com/">
     <meta property="og:title" content="Syarif Muhammad Fahri — Senior Flutter Developer">
     <meta property="og:description" content="I build and ship complete Flutter products—not just screens.">
-    <meta property="og:image" content="https://fahridrus.com/assets/images/photo.jpg">
+    <meta property="og:image" content="https://fahridrus.com/assets/images/og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Portrait of Syarif Muhammad Fahri with the title Senior Flutter Developer">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Syarif Muhammad Fahri — Senior Flutter Developer">
     <meta name="twitter:description" content="I build and ship complete Flutter products—not just screens.">
-    <meta name="twitter:image" content="https://fahridrus.com/assets/images/photo.jpg">
+    <meta name="twitter:image" content="https://fahridrus.com/assets/images/og.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;700&display=swap"
         rel="stylesheet">
-    <script>document.documentElement.classList.add('js');</script>
+    <script>
+        document.documentElement.classList.add('js');
+        try {
+            const t = localStorage.getItem('theme');
+            if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+        } catch (e) { /* storage blocked: follow the system theme */ }
+    </script>
     <link rel="preload" as="image" href="assets/images/photo.webp" fetchpriority="high">
     <link rel="stylesheet" href="styles.css">
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Syarif Muhammad Fahri",
+        "jobTitle": "Senior Flutter Developer",
+        "url": "https://fahridrus.com/",
+        "image": "https://fahridrus.com/assets/images/photo.jpg",
+        "address": { "@type": "PostalAddress", "addressLocality": "Pontianak", "addressCountry": "ID" },
+        "knowsAbout": ["Flutter", "Firebase", "Supabase", "REST API"],
+        "sameAs": [
+            "https://linkedin.com/in/syarif-muhammad-fahri-6671a5228",
+            "https://github.com/Syariffahri"
+        ]
+    }
+    </script>
 </head>
 
 <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
     <div class="grain" aria-hidden="true"></div>
     <div class="cursor-glow" aria-hidden="true"></div>
-    <div class="dp-cursor" id="dpCursor" aria-hidden="true"><span class="dp-cross"></span><span class="dp-label"
-            id="dpLabel">0, 0 dp</span></div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <header class="nav" id="nav">
@@ -48,14 +73,21 @@
         </a>
         <nav class="nav-menu" id="navMenu" aria-label="Main navigation">
             <a href="#work"><i>01</i>Work</a>
-            <a href="#stack"><i>02</i>Stack</a>
-            <a href="#log"><i>03</i>Log</a>
+            <a href="#log"><i>02</i>Experience</a>
+            <a href="#stack"><i>03</i>Stack</a>
             <a href="#about"><i>04</i>About</a>
             <a href="#contact" class="nav-cta" id="navCta">Let's talk</a>
         </nav>
-        <div class="nav-status"><span class="pulse"></span>Available for remote</div>
-        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu"
-            aria-expanded="false"><span></span><span></span></button>
+        <div class="nav-actions">
+            <div class="nav-status"><span class="pulse"></span>Available for remote</div>
+            <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch color theme">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8.5"
+                        fill="none" stroke="currentColor" stroke-width="2" /><path d="M12 3.5a8.5 8.5 0 0 1 0 17z"
+                        fill="currentColor" /></svg>
+            </button>
+            <button class="nav-toggle" id="navToggle" type="button" aria-label="Menu" aria-controls="navMenu"
+                aria-expanded="false"><span></span><span></span></button>
+        </div>
     </header>
 
     <main id="main-content">
@@ -63,22 +95,27 @@
         <section class="hero" id="home">
             <div class="hero-grid-bg" aria-hidden="true"></div>
             <div class="hero-left">
-                <p class="tag reveal"><span class="tag-dot"></span>$ flutter run --release</p>
+                <p class="tag reveal"><span class="tag-dot"></span>Open to remote roles</p>
                 <h1 class="hero-title reveal">
                     <span class="line">Syarif</span>
                     <span class="line">Muhammad <em>Fahri</em></span>
                 </h1>
-                <p class="hero-role reveal">Senior Flutter Developer — I build and ship <mark>complete products</mark>,
+                <p class="hero-role reveal">Senior Flutter Developer. I build and ship <mark>complete products</mark>,
                     not just screens.</p>
+                <ul class="hero-facts reveal">
+                    <li>5+ years</li>
+                    <li>Android · iOS · Web · Windows</li>
+                    <li>Pontianak, Indonesia (UTC+7)</li>
+                </ul>
+
+                <div class="hero-actions reveal">
+                    <a href="#work" class="btn btn-primary" id="heroWorkBtn">View case studies <span>→</span></a>
+                    <a href="#contact" class="btn btn-ghost" id="heroContactBtn">Get in touch</a>
+                </div>
 
                 <div class="terminal reveal" aria-label="Build output">
                     <div class="terminal-bar"><i></i><i></i><i></i><span>~/fahri — zsh</span></div>
                     <pre class="terminal-body" id="terminal"><span class="t-muted">Initializing…</span></pre>
-                </div>
-
-                <div class="hero-actions reveal">
-                    <a href="#work" class="btn btn-primary" id="heroWorkBtn">See shipped work <span>→</span></a>
-                    <a href="#contact" class="btn btn-ghost" id="heroContactBtn">Start a conversation</a>
                 </div>
             </div>
 
@@ -98,26 +135,29 @@
                     class="chip chip-a">✦ CSA · Certified System Analyst</a>
                 <a href="assets/certifications/cert-cpro.pdf" target="_blank" rel="noopener noreferrer"
                     class="chip chip-b">✦ CPro · Certified Programmer</a>
-                <div class="orbit" aria-hidden="true"></div>
             </div>
         </section>
 
         <!-- STATS MARQUEE -->
         <section class="stats" aria-label="Professional highlights">
             <div class="stat"><strong data-count="5">5</strong><sup>+</sup><span>Years experience</span></div>
-            <div class="stat"><strong data-count="3">3</strong><span>Platforms shipped</span></div>
+            <div class="stat"><strong data-count="5">5</strong><sup>K+</sup><span>Google Play downloads, Salawat App</span></div>
             <div class="stat"><strong data-count="2">2</strong><span>BNSP certifications</span></div>
             <div class="stat"><strong data-count="10">10</strong><span>Products in this portfolio</span></div>
         </section>
 
-        <div class="marquee" aria-hidden="true">
-            <div class="marquee-track">
-                <span>Flutter</span><b>✦</b><span>Firebase</span><b>✦</b><span>Supabase</span><b>✦</b><span>REST
-                    API</span><b>✦</b><span>OAuth</span><b>✦</b><span>Stripe / PayPal</span><b>✦</b><span>Xendit</span><b>✦</b><span>FCM</span><b>✦</b><span>Hive</span><b>✦</b><span>CustomPainter</span><b>✦</b>
-                <span>Flutter</span><b>✦</b><span>Firebase</span><b>✦</b><span>Supabase</span><b>✦</b><span>REST
-                    API</span><b>✦</b><span>OAuth</span><b>✦</b><span>Stripe / PayPal</span><b>✦</b><span>Xendit</span><b>✦</b><span>FCM</span><b>✦</b><span>Hive</span><b>✦</b><span>CustomPainter</span><b>✦</b>
-            </div>
-        </div>
+        <ul class="tech-row" aria-label="Technologies">
+            <li>Flutter</li>
+            <li>Firebase</li>
+            <li>Supabase</li>
+            <li>REST API</li>
+            <li>OAuth</li>
+            <li>Stripe / PayPal</li>
+            <li>Xendit</li>
+            <li>FCM</li>
+            <li>Hive</li>
+            <li>CustomPainter</li>
+        </ul>
 
         <!-- WORK -->
         <section class="section work" id="work">
@@ -129,12 +169,12 @@
             </div>
 
             <div class="bento">
-                <article class="card card-xl reveal" data-tilt>
-                    <div class="card-media media-shot"><img src="assets/images/project-ulinrajut.webp" alt=""
+                <article class="card card-xl reveal">
+                    <div class="card-media media-shot"><img src="assets/images/project-ulinrajut.webp" alt="Ulin Rajut store artwork showing the feed of species findings"
                             loading="lazy" decoding="async"></div>
                     <div class="card-body">
                         <div class="card-meta"><span>01</span><span>Android · iOS</span><span>2024–2025</span></div>
-                        <h3>Ulin Rajut</h3>
+                        <h3 style="view-transition-name: ulin-rajut"><a href="work/ulin-rajut/">Ulin Rajut</a></h3>
                         <p>Biodiversity documentation platform for flora and fauna research, knowledge sharing, and
                             community contributions.</p>
                         <ul class="pills">
@@ -143,6 +183,7 @@
                             <li>User-generated content</li>
                         </ul>
                         <div class="card-links">
+                            <a class="is-primary" href="work/ulin-rajut/">Read case study →</a>
                             <a href="https://play.google.com/store/apps/details?id=com.fahutan.ulinrajut&amp;hl=id"
                                 target="_blank" rel="noopener noreferrer">Google Play ↗</a>
                             <a href="https://apps.apple.com/id/app/ulin-rajut/id6755760954" target="_blank"
@@ -151,33 +192,37 @@
                     </div>
                 </article>
 
-                <article class="card reveal" data-tilt>
-                    <div class="card-media media-shot"><img src="assets/images/project-siremun.webp" alt=""
-                            loading="lazy" decoding="async"></div>
+                <article class="card reveal">
+                    <div class="card-media media-shot"><img src="assets/images/project-modelingpad-pro.webp"
+                            alt="Modeling Pad PRO screens: shape library, hand-drawn project model, and map editing"
+                            width="1320" height="858" loading="lazy" decoding="async"></div>
                     <div class="card-body">
-                        <div class="card-meta"><span>02</span><span>Android · iOS</span><span>2024–2025</span></div>
-                        <h3>Siremun Tendik Untan</h3>
-                        <p>Employee management application for Universitas Tanjungpura staff. Built from the ground up
-                            and owned through release and maintenance.</p>
+                        <div class="card-meta"><span>02</span><span>Android · iOS · Windows soon</span></div>
+                        <h3 style="view-transition-name: modeling-pad-pro"><a href="work/modeling-pad-pro/">Modeling Pad PRO</a></h3>
+                        <p>Offline visual modeling tool for drawing, placing, and connecting the parts of a complex
+                            project on one canvas.</p>
                         <ul class="pills">
                             <li>Flutter</li>
-                            <li>REST API</li>
-                            <li>Authentication</li>
+                            <li>CustomPainter</li>
+                            <li>Hive</li>
                         </ul>
                         <div class="card-links">
-                            <a href="https://play.google.com/store/apps/details?id=com.siremuntendik.untan&amp;hl=id"
+                            <a class="is-primary" href="work/modeling-pad-pro/">Read case study →</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.SpeakLogic.ModelingPadX"
                                 target="_blank" rel="noopener noreferrer">Google Play ↗</a>
+                            <a href="https://apps.apple.com/id/app/modeling-pad-pro/id6752835214" target="_blank"
+                                rel="noopener noreferrer">App Store ↗</a>
                         </div>
                     </div>
                 </article>
 
-                <article class="card reveal" data-tilt>
-                    <div class="card-media media-contain"><img src="assets/images/project-salawat-app.webp" alt=""
+                <article class="card reveal">
+                    <div class="card-media media-contain"><img src="assets/images/project-salawat-app.webp" alt="Salawat App store artwork"
                             loading="lazy" decoding="async"></div>
                     <div class="card-body">
-                        <div class="card-meta"><span>03</span><span>Android · iOS</span><span>Mobile product</span>
+                        <div class="card-meta"><span>03</span><span>Android · iOS</span><span>5K+ downloads</span>
                         </div>
-                        <h3>Salawat App</h3>
+                        <h3 style="view-transition-name: salawat-app"><a href="work/salawat-app/">Salawat App</a></h3>
                         <p>A bilingual Quran and salawat reading app for a global audience, maintained and released
                             across Android and iOS.</p>
                         <ul class="pills">
@@ -186,6 +231,7 @@
                             <li>EN / ID</li>
                         </ul>
                         <div class="card-links">
+                            <a class="is-primary" href="work/salawat-app/">Read case study →</a>
                             <a href="https://play.google.com/store/apps/details?id=com.salawatapp.app" target="_blank"
                                 rel="noopener noreferrer">Google Play ↗</a>
                             <a href="https://apps.apple.com/us/app/salawat-app/id6789404751" target="_blank"
@@ -194,8 +240,8 @@
                     </div>
                 </article>
 
-                <article class="card card-wide reveal" data-tilt>
-                    <div class="card-media media-contain"><img src="assets/images/project-article-creator.webp" alt=""
+                <article class="card card-wide reveal">
+                    <div class="card-media media-contain"><img src="assets/images/project-article-creator.webp" alt="Article Creator product preview"
                             loading="lazy" decoding="async"></div>
                     <div class="card-body">
                         <div class="card-meta"><span>04</span><span>Android · iOS · Web</span><span class="wip">● In
@@ -238,12 +284,14 @@
                         </a>
                     </li>
                     <li>
-                        <div class="i-row" data-preview="assets/images/project-modelingpad.webp">
-                            <span class="i-num">07</span><span class="i-name">Modeling Pad</span>
-                            <span class="i-desc">Offline drawing tool with local asset storage, editing, JSON import,
-                                and export.</span>
-                            <span class="i-tag">CustomPainter · Hive</span><span class="i-arrow">—</span>
-                        </div>
+                        <a href="https://play.google.com/store/apps/details?id=com.siremuntendik.untan&amp;hl=id"
+                            target="_blank" rel="noopener noreferrer"
+                            data-preview="assets/images/project-siremun.webp">
+                            <span class="i-num">07</span><span class="i-name">Siremun Tendik Untan</span>
+                            <span class="i-desc">Employee management app for Universitas Tanjungpura staff, built from
+                                the ground up.</span>
+                            <span class="i-tag">Flutter · REST API</span><span class="i-arrow">↗</span>
+                        </a>
                     </li>
                     <li>
                         <a href="https://play.google.com/store/apps/details?id=com.sangatmanis.app&amp;hl=id"
@@ -256,21 +304,19 @@
                         </a>
                     </li>
                     <li>
-                        <a href="https://play.google.com/store/apps/details?id=com.rumahquran.imamsyafii&amp;hl=id"
-                            target="_blank" rel="noopener noreferrer"
-                            data-preview="assets/images/project-rq-imamsyafii.webp">
-                            <span class="i-num">09</span><span class="i-name">RQ Imam Syafii</span>
-                            <span class="i-desc">Islamic learning and tahfizh management mobile application.</span>
-                            <span class="i-tag">Flutter · Android</span><span class="i-arrow">↗</span>
+                        <a href="https://play.google.com/store/apps/details?id=com.speaklogic.mypass" target="_blank"
+                            rel="noopener noreferrer" data-preview="assets/images/project-logicpass.webp">
+                            <span class="i-num">09</span><span class="i-name">Logic Pass</span>
+                            <span class="i-desc">Digital wallet for membership cards, passes, QR codes, and barcodes.</span>
+                            <span class="i-tag">Flutter · Productivity</span><span class="i-arrow">↗</span>
                         </a>
                     </li>
                     <li>
-                        <a href="https://play.google.com/store/apps/details?id=com.wahdahislamiyah.id" target="_blank"
-                            rel="noopener noreferrer" data-preview="assets/images/project-wahdah.webp">
-                            <span class="i-num">10</span><span class="i-name">Wahdah Islamiyah Kalbar</span>
-                            <span class="i-desc">Mobile application for an Islamic organization in West
-                                Kalimantan.</span>
-                            <span class="i-tag">Flutter · Android</span><span class="i-arrow">↗</span>
+                        <a href="https://play.google.com/store/apps/details?id=com.speaklogic.poll" target="_blank"
+                            rel="noopener noreferrer" data-preview="assets/images/project-speaklogicpoll.webp">
+                            <span class="i-num">10</span><span class="i-name">Speak Logic Poll</span>
+                            <span class="i-desc">Structured polls with linked votes, private invitations, and live results.</span>
+                            <span class="i-tag">Flutter · Notifications</span><span class="i-arrow">↗</span>
                         </a>
                     </li>
                 </ol>
@@ -278,61 +324,10 @@
             </div>
         </section>
 
-        <!-- STACK / CAPABILITIES + PROCESS -->
-        <section class="section stack" id="stack">
-            <div class="section-head reveal">
-                <span class="section-index">02 — Capabilities</span>
-                <h2>From product idea <em>to production.</em></h2>
-                <p>The work behind a reliable product is more than UI. These are the layers I work across.</p>
-            </div>
-
-            <div class="layers">
-                <article class="layer reveal">
-                    <span class="layer-code">lib/ui</span>
-                    <h3>Build the product</h3>
-                    <p>Flutter applications for Android, iOS, and Web with maintainable structure and real product
-                        workflows.</p>
-                    <span class="layer-tags">Flutter · Custom UI · Offline-first</span>
-                </article>
-                <article class="layer reveal">
-                    <span class="layer-code">lib/data</span>
-                    <h3>Connect the systems</h3>
-                    <p>Authentication, REST APIs, OAuth, Firebase, Supabase, FCM, local databases, and file/PDF
-                        workflows.</p>
-                    <span class="layer-tags">Firebase · Supabase · REST API</span>
-                </article>
-                <article class="layer reveal">
-                    <span class="layer-code">release/</span>
-                    <h3>Ship and maintain</h3>
-                    <p>Production releases, payment integrations, notifications, ongoing maintenance, and product
-                        improvements.</p>
-                    <span class="layer-tags">Payments · Release · Maintenance</span>
-                </article>
-            </div>
-
-            <div class="pipeline reveal">
-                <div class="pipeline-head">
-                    <span class="section-index">Ownership</span>
-                    <h3>Good products need <em>follow-through.</em></h3>
-                </div>
-                <div class="pipeline-steps">
-                    <div class="step"><span class="step-dot">✓</span><b>Understand the product</b>
-                        <p>Clarify the user, workflow, and technical requirements before implementation.</p>
-                    </div>
-                    <div class="step"><span class="step-dot">✓</span><b>Build the right foundation</b>
-                        <p>Turn the product requirements into a Flutter application that can grow and be maintained.</p>
-                    </div>
-                    <div class="step"><span class="step-dot">✓</span><b>Get it into production</b>
-                        <p>Handle integrations, testing, release, and the improvements that follow launch.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
         <!-- EXPERIENCE AS GIT LOG -->
         <section class="section log" id="log">
             <div class="section-head reveal">
-                <span class="section-index">03 — Experience</span>
+                <span class="section-index">02 — Experience</span>
                 <h2>git log <em>--career</em></h2>
                 <p>From university applications and product teams to independent remote work.</p>
             </div>
@@ -418,6 +413,57 @@
             </div>
         </section>
 
+        <!-- STACK / CAPABILITIES + PROCESS -->
+        <section class="section stack" id="stack">
+            <div class="section-head reveal">
+                <span class="section-index">03 — Capabilities</span>
+                <h2>From product idea <em>to production.</em></h2>
+                <p>The work behind a reliable product is more than UI. These are the layers I work across.</p>
+            </div>
+
+            <div class="layers">
+                <article class="layer reveal">
+                    <span class="layer-code">lib/ui</span>
+                    <h3>Build the product</h3>
+                    <p>Flutter applications for Android, iOS, and Web with maintainable structure and real product
+                        workflows.</p>
+                    <span class="layer-tags">Flutter · Custom UI · Offline-first</span>
+                </article>
+                <article class="layer reveal">
+                    <span class="layer-code">lib/data</span>
+                    <h3>Connect the systems</h3>
+                    <p>Authentication, REST APIs, OAuth, Firebase, Supabase, FCM, local databases, and file/PDF
+                        workflows.</p>
+                    <span class="layer-tags">Firebase · Supabase · REST API</span>
+                </article>
+                <article class="layer reveal">
+                    <span class="layer-code">release/</span>
+                    <h3>Ship and maintain</h3>
+                    <p>Production releases, payment integrations, notifications, ongoing maintenance, and product
+                        improvements.</p>
+                    <span class="layer-tags">Payments · Release · Maintenance</span>
+                </article>
+            </div>
+
+            <div class="pipeline reveal">
+                <div class="pipeline-head">
+                    <span class="section-index">Ownership</span>
+                    <h3>Good products need <em>follow-through.</em></h3>
+                </div>
+                <div class="pipeline-steps">
+                    <div class="step"><span class="step-dot">✓</span><b>Understand the product</b>
+                        <p>Clarify the user, workflow, and technical requirements before implementation.</p>
+                    </div>
+                    <div class="step"><span class="step-dot">✓</span><b>Build the right foundation</b>
+                        <p>Turn the product requirements into a Flutter application that can grow and be maintained.</p>
+                    </div>
+                    <div class="step"><span class="step-dot">✓</span><b>Get it into production</b>
+                        <p>Handle integrations, testing, release, and the improvements that follow launch.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- ABOUT + CERTS -->
         <section class="section about" id="about">
             <div class="about-grid">
@@ -472,8 +518,8 @@
             <div class="contact-card reveal">
                 <div class="contact-left">
                     <span class="section-index">05 — Contact</span>
-                    <h2>Have a product to build, improve, or take to <em>production?</em></h2>
-                    <p>Tell me what you're building, where you're stuck, and what needs to ship next.</p>
+                    <h2>Hiring a Flutter developer? <em>Let's talk.</em></h2>
+                    <p>Tell me about the role or product, the team, and what needs to ship next.</p>
                     <a href="mailto:syariffahri26@gmail.com" class="big-mail" id="mailLink">syariffahri26@gmail.com
                         <span>↗</span></a>
                     <div class="socials">
@@ -486,26 +532,27 @@
                 <form class="contact-form" id="contactForm">
                     <div class="hp-field" aria-hidden="true"><label for="website">Leave this field empty</label><input
                             type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
-                    <div class="field"><label for="name">name</label><input type="text" id="name"
+                    <div class="field"><label for="name">name</label><input type="text" id="name" autocomplete="name"
                             placeholder="Your name" maxlength="100" required></div>
-                    <div class="field"><label for="email">email</label><input type="email" id="email"
+                    <div class="field"><label for="email">email</label><input type="email" id="email" autocomplete="email"
                             placeholder="you@company.com" maxlength="254" required></div>
-                    <div class="field"><label for="subject">project</label><input type="text" id="subject"
-                            placeholder="What are you building?" maxlength="160"></div>
+                    <div class="field"><label for="subject">role or project</label><input type="text" id="subject"
+                            placeholder="Senior Flutter Developer" maxlength="160"></div>
                     <div class="field"><label for="message">message</label><textarea id="message" rows="4"
-                            placeholder="Tell me about your project..." maxlength="3000" required></textarea></div>
+                            placeholder="Tell me about the role or project" maxlength="3000" required></textarea></div>
                     <button type="submit" class="btn btn-primary" id="sendBtn">Send message <span>→</span></button>
+                    <p class="form-status" id="formStatus" role="status"></p>
                 </form>
             </div>
         </section>
     </main>
 
     <footer class="footer">
-        <button class="hot-reload" id="hotReload" type="button" aria-label="Hot reload the page animations">
-            <span class="hr-key">r</span><span class="hr-text">Press <b>r</b> to hot reload</span>
+        <button class="hot-reload" id="hotReload" type="button">
+            <span class="hr-key" aria-hidden="true">⚡</span><span class="hr-text">Hot reload</span>
         </button>
         <div class="footer-name" aria-hidden="true">FAHRI</div>
-        <div class="footer-row"><span>© 2026 Syarif Muhammad Fahri</span><span>Senior Flutter
+        <div class="footer-row"><span>© 2027 Syarif Muhammad Fahri</span><span>Senior Flutter
                 Developer</span><a href="#home" id="backTop">Back to top ↑</a></div>
     </footer>
     <script src="script.js"></script>
