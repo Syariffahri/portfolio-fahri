@@ -4,34 +4,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Salawat App case study — Syarif Muhammad Fahri</title>
+    <title>Salawat App case study, Syarif Muhammad Fahri</title>
     <meta name="description"
-        content="Salawat App is a Quran and salawat reader with background audio, built to stay light on small devices. 5K+ downloads on Google Play.">
+        content="Salawat App is a Quran and salawat reader with background audio, built to stay light on small devices.">
     <meta name="author" content="Syarif Muhammad Fahri">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://fahridrus.com/work/salawat-app/">
     <link rel="icon" type="image/x-icon" href="../../assets/images/favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="../../assets/images/apple-touch-icon.png">
     <meta name="color-scheme" content="light dark">
-    <meta name="theme-color" content="#F6F5F0" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#0A0B0F" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#131413" media="(prefers-color-scheme: dark)">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://fahridrus.com/work/salawat-app/">
-    <meta property="og:title" content="Salawat App case study — Syarif Muhammad Fahri">
-    <meta property="og:description" content="Salawat App is a Quran and salawat reader with background audio, built to stay light on small devices. 5K+ downloads on Google Play.">
+    <meta property="og:title" content="Salawat App case study, Syarif Muhammad Fahri">
+    <meta property="og:description" content="Salawat App is a Quran and salawat reader with background audio, built to stay light on small devices.">
     <meta property="og:image" content="https://fahridrus.com/assets/images/og.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Portrait of Syarif Muhammad Fahri with the title Senior Flutter Developer">
+    <meta property="og:image:alt" content="Syarif Muhammad Fahri, Senior Flutter developer, with screens from four of his apps">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Salawat App case study — Syarif Muhammad Fahri">
-    <meta name="twitter:description" content="Salawat App is a Quran and salawat reader with background audio, built to stay light on small devices. 5K+ downloads on Google Play.">
+    <meta name="twitter:title" content="Salawat App case study, Syarif Muhammad Fahri">
+    <meta name="twitter:description" content="Salawat App is a Quran and salawat reader with background audio, built to stay light on small devices.">
     <meta name="twitter:image" content="https://fahridrus.com/assets/images/og.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;700&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&display=swap" rel="stylesheet">
     <script>
         document.documentElement.classList.add('js');
         try {
@@ -45,51 +43,39 @@
 
 <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
-    <div class="grain" aria-hidden="true"></div>
-    <div class="cursor-glow" aria-hidden="true"></div>
-    <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <header class="nav" id="nav">
-        <a href="../../#home" class="nav-logo" aria-label="Home">
-            <img src="../../assets/images/avatar.webp" alt="Fahri" class="nav-avatar" width="34" height="34">
-            <span class="logo-text">Fahri</span>
-        </a>
-        <nav class="nav-menu" id="navMenu" aria-label="Main navigation">
-            <a href="../../#work"><i>01</i>Work</a>
-            <a href="../../#log"><i>02</i>Experience</a>
-            <a href="../../#stack"><i>03</i>Stack</a>
-            <a href="../../#about"><i>04</i>About</a>
-            <a href="../../#contact" class="nav-cta" id="navCta">Let's talk</a>
+    <header class="site-header">
+        <a href="../../#top" class="site-name">Fahri</a>
+        <nav aria-label="Main navigation">
+            <a href="../../#work">Work</a>
+            <a href="../../#experience">Experience</a>
+            <a href="../../#about">About</a>
+            <a href="../../#contact">Contact</a>
         </nav>
-        <div class="nav-actions">
-            <div class="nav-status"><span class="pulse"></span>Available for remote</div>
-            <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch color theme">
-                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8.5"
-                        fill="none" stroke="currentColor" stroke-width="2" /><path d="M12 3.5a8.5 8.5 0 0 1 0 17z"
-                        fill="currentColor" /></svg>
-            </button>
-            <button class="nav-toggle" id="navToggle" type="button" aria-label="Menu" aria-controls="navMenu"
-                aria-expanded="false"><span></span><span></span></button>
-        </div>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch color theme">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2" />
+                <path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" />
+            </svg>
+        </button>
     </header>
 
     <main id="main-content" class="case">
         <header class="case-hero">
-            <a class="case-back" href="../../#work">← All work</a>
+            <a class="case-back" href="../../#work">All work</a>
             <h1 style="view-transition-name: salawat-app">Salawat App</h1>
             <p class="case-lead">A reading and listening app for salawat, qasidas, duas, and the Qur'an, and the official companion to Salawat.com.</p>
             <dl class="case-facts">
                 <div><dt>Role</dt><dd>Flutter Developer</dd></div>
                 <div><dt>Platforms</dt><dd>Android, iOS</dd></div>
                 <div><dt>Publisher</dt><dd>Sunnah Digital</dd></div>
-                <div><dt>Reach</dt><dd>5K+ downloads on Google Play</dd></div>
             </dl>
-            <div class="card-links">
-                <a class="is-primary" href="https://apps.apple.com/us/app/salawat-app/id6789404751" target="_blank"
-                    rel="noopener noreferrer">App Store ↗</a>
+            <p class="project-links">
+                <a href="https://apps.apple.com/us/app/salawat-app/id6789404751" target="_blank"
+                    rel="noopener noreferrer">App Store</a>
                 <a href="https://play.google.com/store/apps/details?id=com.salawatapp.app" target="_blank"
-                    rel="noopener noreferrer">Google Play ↗</a>
-            </div>
+                    rel="noopener noreferrer">Google Play</a>
+            </p>
         </header>
 
         <figure class="case-gallery">
@@ -149,32 +135,19 @@
             <h2 id="contribution">My role</h2>
             <div>
                 <p>I worked on the Flutter application, including background audio and performance, and on its maintenance and releases for Android and iOS.</p>
-                <ul class="pills">
-                    <li>Flutter</li>
-                    <li>Firebase</li>
-                    <li>Background audio</li>
-                    <li>Performance</li>
-                    <li>Store release</li>
-                </ul>
+                <p class="case-tools">Flutter, Firebase, Background audio, Performance, Store release</p>
             </div>
         </section>
 
-        <section class="case-next">
-            <h2>Hiring a Flutter developer?</h2>
-            <div class="hero-actions">
-                <a href="../../#contact" class="btn btn-primary">Get in touch <span>→</span></a>
-                <a href="../ulin-rajut/" class="btn btn-ghost">Next: Ulin Rajut</a>
-            </div>
-        </section>
+        <nav class="case-next" aria-label="Continue">
+            <a href="../ulin-rajut/" class="text-link">Next: Ulin Rajut</a>
+            <a href="../../#contact" class="text-link">Contact me</a>
+        </nav>
     </main>
 
-    <footer class="footer">
-        <button class="hot-reload" id="hotReload" type="button">
-            <span class="hr-key" aria-hidden="true">⚡</span><span class="hr-text">Hot reload</span>
-        </button>
-        <div class="footer-name" aria-hidden="true">FAHRI</div>
-        <div class="footer-row"><span>© 2027 Syarif Muhammad Fahri</span><span>Senior Flutter
-                Developer</span><a href="#main-content" id="backTop">Back to top ↑</a></div>
+    <footer class="site-footer">
+        <span>© 2027 Syarif Muhammad Fahri</span>
+        <a href="#main-content" id="backTop">Back to top</a>
     </footer>
     <script src="../../script.js"></script>
 </body>
